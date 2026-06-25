@@ -1,10 +1,10 @@
 id = "es-js-snippets"
 name = "ES JS Snippets"
-version = "5.0.0"
+version = "0.1.0"
 schema_version = 1
-authors = ["R5N Labs <https://github.com/r5n-labs>", "Zed port maintainer"]
+authors = ["Jhonan Munoz <https://github.com/jhomudev>"]
 description = "Customizable code snippets for React 17–19, React Native, Redux Toolkit, React Router v6, and modern JavaScript/TypeScript. Ported from the VSCode extension by r5n-labs."
-repository = "https://github.com/r5n-labs/vscode-react-javascript-snippets"
+repository = "https://github.com/jhomudev/es-js-snippets-zed"
 
 snippets = [
   "./snippets/javascript.json",
