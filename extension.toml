@@ -1,0 +1,13 @@
+id = "es-js-snippets"
+name = "ES JS Snippets"
+version = "5.0.0"
+schema_version = 1
+authors = ["R5N Labs <https://github.com/r5n-labs>", "Zed port maintainer"]
+description = "Customizable code snippets for React 17–19, React Native, Redux Toolkit, React Router v6, and modern JavaScript/TypeScript. Ported from the VSCode extension by r5n-labs."
+repository = "https://github.com/r5n-labs/vscode-react-javascript-snippets"
+
+snippets = [
+  "./snippets/javascript.json",
+  "./snippets/typescript.json",
+  "./snippets/typescriptreact.json",
+]

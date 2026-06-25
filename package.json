@@ -1,0 +1,11 @@
+{
+  "name": "es-js-snippets-zed",
+  "version": "5.0.0",
+  "private": true,
+  "description": "Zed snippets port of vscode-react-javascript-snippets",
+  "license": "MIT",
+  "scripts": {
+    "build": "node scripts/build-snippets.js",
+    "generate:user": "node scripts/generate-user-snippets.js"
+  }
+}
