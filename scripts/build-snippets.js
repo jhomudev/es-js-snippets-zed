@@ -57,11 +57,30 @@ const categoryForKey = (key, prefix) => {
   return "basic";
 };
 
+// Zed's snippet parser does not support LSP variables (e.g. ${TM_FILENAME_BASE})
+// or regex transformations (e.g. ${1/(.*)/${1:/capitalize}/}). Strip them so the
+// whole snippet file loads instead of failing with "expected an integer".
+function sanitizeForZed(body) {
+  return body.map((line) =>
+    line
+      .replace(/\${(\d+):\${TM_FILENAME_BASE}}/g, "${$1:ComponentName}")
+      .replace(/\${TM_FILENAME_BASE}/g, "ComponentName")
+      .replace(
+        "const [${1:first}, set${1/(.*)/${1:/capitalize}/}] = useState(${2:second})",
+        "const [${1:first}, set${2:First}] = useState(${3:second})"
+      )
+      .replace(
+        "const [optimistic${1/(.*)/${1:/capitalize}/}, addOptimistic] = useOptimistic(",
+        "const [optimistic${2:First}, addOptimistic] = useOptimistic("
+      )
+  );
+}
+
 // Convert upstream snippet shape to Zed snippet shape.
 function toZedSnippet(key, snippet) {
   const out = {
     prefix: snippet.prefix,
-    body: snippet.body,
+    body: sanitizeForZed(snippet.body),
   };
   if (snippet.description) {
     out.description = snippet.description;
@@ -92,7 +111,7 @@ for (const entry of entries) {
 // their own files. To match the upstream behaviour (all snippets are available in
 // every supported language), we emit the same set to all three files. Users who want
 // a smaller/typed-only set can run the user-snippet generator script instead.
-const files = ["javascript.json", "typescript.json", "typescriptreact.json"];
+const files = ["javascript.json", "typescript.json", "tsx.json"];
 
 fs.mkdirSync(OUT_DIR, { recursive: true });
 for (const file of files) {

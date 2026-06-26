@@ -266,12 +266,12 @@
       "import renderer from 'react-test-renderer'",
       "import { Provider } from 'react-redux'",
       "import store from '~/store'",
-      "import { ${1:${TM_FILENAME_BASE}} } from '../${1:${TM_FILENAME_BASE}}'",
-      "describe('<${1:${TM_FILENAME_BASE}} />', () => {",
+      "import { ${1:ComponentName} } from '../${1:ComponentName}'",
+      "describe('<${1:ComponentName} />', () => {",
       "  const defaultProps = {}",
       "  const wrapper = renderer.create(",
       "    <Provider store={store}>",
-      "     <${1:${TM_FILENAME_BASE}} {...defaultProps} />",
+      "     <${1:ComponentName} {...defaultProps} />",
       "    </Provider>,",
       "  )",
       "  test('render', () => {",
@@ -478,7 +478,7 @@
   "reactArrowFunctionComponent": {
     "prefix": "rafc",
     "body": [
-      "export const ${1:${TM_FILENAME_BASE}} = () => {",
+      "export const ${1:ComponentName} = () => {",
       "  return (",
       "    <>${1:first}</>",
       "  )",
@@ -490,25 +490,25 @@
     "prefix": "rafcp",
     "body": [
       "import PropTypes from 'prop-types'",
-      "const ${1:${TM_FILENAME_BASE}} = props => {",
+      "const ${1:ComponentName} = props => {",
       "  return (",
       "    <>${1:first}</>",
       "  )",
       "}",
-      "${1:${TM_FILENAME_BASE}}.propTypes = {}",
-      "export default ${1:${TM_FILENAME_BASE}}"
+      "${1:ComponentName}.propTypes = {}",
+      "export default ${1:ComponentName}"
     ],
     "description": "Creates a React Arrow Function Component with ES7 module system with PropTypes"
   },
   "reactArrowFunctionExportComponent": {
     "prefix": "rafce",
     "body": [
-      "const ${1:${TM_FILENAME_BASE}} = () => {",
+      "const ${1:ComponentName} = () => {",
       "  return (",
       "    <>${1:first}</>",
       "  )",
       "}",
-      "export default ${1:${TM_FILENAME_BASE}}"
+      "export default ${1:ComponentName}"
     ],
     "description": "Creates a React Arrow Function Component with ES7 module system"
   },
@@ -517,7 +517,7 @@
     "body": [
       "import { Component } from 'react'",
       "",
-      "export default class ${1:${TM_FILENAME_BASE}} extends Component {",
+      "export default class ${1:ComponentName} extends Component {",
       "  render() {",
       "    return (",
       "      <>${1:first}</>",
@@ -534,7 +534,7 @@
       "import PropTypes from 'prop-types'",
       "import { Component } from 'react'",
       "",
-      "export default class ${1:${TM_FILENAME_BASE}} extends Component {",
+      "export default class ${1:ComponentName} extends Component {",
       "  static propTypes = {${2:second}: ${3:third}}",
       "",
       "  render() {",
@@ -553,7 +553,7 @@
       "import { Component } from 'react'",
       "import { connect } from 'react-redux'",
       "",
-      "export class ${1:${TM_FILENAME_BASE}} extends Component {",
+      "export class ${1:ComponentName} extends Component {",
       "  render() {",
       "    return (",
       "      <>${1:first}</>",
@@ -565,7 +565,7 @@
       "",
       "const mapDispatchToProps = {}",
       "",
-      "export default connect(mapStateToProps, mapDispatchToProps)(${1:${TM_FILENAME_BASE}})"
+      "export default connect(mapStateToProps, mapDispatchToProps)(${1:ComponentName})"
     ],
     "description": "Creates a React component class with connected redux and ES7 module system"
   },
@@ -576,7 +576,7 @@
       "import { Component } from 'react'",
       "import { connect } from 'react-redux'",
       "",
-      "export class ${1:${TM_FILENAME_BASE}} extends Component {",
+      "export class ${1:ComponentName} extends Component {",
       "  static propTypes = {",
       "    ${2:second}: ${3:third}",
       "  }",
@@ -592,7 +592,7 @@
       "",
       "const mapDispatchToProps = {}",
       "",
-      "export default connect(mapStateToProps, mapDispatchToProps)(${1:${TM_FILENAME_BASE}})"
+      "export default connect(mapStateToProps, mapDispatchToProps)(${1:ComponentName})"
     ],
     "description": "Creates a React component class with PropTypes with connected redux and ES7 module system"
   },
@@ -601,7 +601,7 @@
     "body": [
       "import { Component } from 'react'",
       "",
-      "export class ${1:${TM_FILENAME_BASE}} extends Component {",
+      "export class ${1:ComponentName} extends Component {",
       "  render() {",
       "    return (",
       "      <>${1:first}</>",
@@ -609,7 +609,7 @@
       "  }",
       "}",
       "",
-      "export default ${1:${TM_FILENAME_BASE}}"
+      "export default ${1:ComponentName}"
     ],
     "description": "Creates a React component class with ES7 module system"
   },
@@ -619,7 +619,7 @@
       "import PropTypes from 'prop-types'",
       "import { Component } from 'react'",
       "",
-      "export class ${1:${TM_FILENAME_BASE}} extends Component {",
+      "export class ${1:ComponentName} extends Component {",
       "  static propTypes = {}",
       "",
       "  render() {",
@@ -629,7 +629,7 @@
       "  }",
       "}",
       "",
-      "export default ${1:${TM_FILENAME_BASE}}"
+      "export default ${1:ComponentName}"
     ],
     "description": "Creates a React component class with ES7 module system"
   },
@@ -638,7 +638,7 @@
     "body": [
       "import { PureComponent } from 'react'",
       "",
-      "export class ${1:${TM_FILENAME_BASE}} extends PureComponent {",
+      "export class ${1:ComponentName} extends PureComponent {",
       "  render() {",
       "    return (",
       "      <>${1:first}</>",
@@ -646,7 +646,7 @@
       "  }",
       "}",
       "",
-      "export default ${1:${TM_FILENAME_BASE}}"
+      "export default ${1:ComponentName}"
     ],
     "description": "Creates a React pure component class with ES7 module system export"
   },
@@ -655,7 +655,7 @@
     "body": [
       "import { PureComponent } from 'react'",
       "",
-      "export default class ${1:${TM_FILENAME_BASE}} extends PureComponent {",
+      "export default class ${1:ComponentName} extends PureComponent {",
       "  render() {",
       "    return (",
       "      <>${1:first}</>",
@@ -672,7 +672,7 @@
       "import PropTypes from 'prop-types'",
       "import { PureComponent } from 'react'",
       "",
-      "export default class ${1:${TM_FILENAME_BASE}} extends PureComponent {",
+      "export default class ${1:ComponentName} extends PureComponent {",
       "  static propTypes = {}",
       "",
       "  render() {",
@@ -688,7 +688,7 @@
   "reactFunctionalComponent": {
     "prefix": "rfc",
     "body": [
-      "export default function ${1:${TM_FILENAME_BASE}}() {",
+      "export default function ${1:ComponentName}() {",
       "  return (",
       "    <>${1:first}</>",
       "  )",
@@ -700,14 +700,14 @@
     "prefix": "rfcredux",
     "body": [
       "import { connect } from 'react-redux'",
-      "export const ${1:${TM_FILENAME_BASE}} = (props) => {",
+      "export const ${1:ComponentName} = (props) => {",
       "  return (",
       "    <>${1:first}</>",
       "  )",
       "}",
       "const mapStateToProps = (state) => ({})",
       "const mapDispatchToProps = {}",
-      "export default connect(mapStateToProps, mapDispatchToProps)(${1:${TM_FILENAME_BASE}})"
+      "export default connect(mapStateToProps, mapDispatchToProps)(${1:ComponentName})"
     ],
     "description": "Creates a React functional component with connected redux and ES7 module system"
   },
@@ -715,25 +715,25 @@
     "prefix": "rfcp",
     "body": [
       "import PropTypes from 'prop-types'",
-      "function ${1:${TM_FILENAME_BASE}}(props) {",
+      "function ${1:ComponentName}(props) {",
       "  return (",
       "    <>${1:first}</>",
       "  )",
       "}",
-      "${1:${TM_FILENAME_BASE}}.propTypes = {}",
-      "export default ${1:${TM_FILENAME_BASE}}"
+      "${1:ComponentName}.propTypes = {}",
+      "export default ${1:ComponentName}"
     ],
     "description": "Creates a React Functional Component with ES7 module system with PropTypes"
   },
   "reactFunctionalExportComponent": {
     "prefix": "rfce",
     "body": [
-      "function ${1:${TM_FILENAME_BASE}}() {",
+      "function ${1:ComponentName}() {",
       "  return (",
       "    <>${1:first}</>",
       "  )",
       "}",
-      "export default ${1:${TM_FILENAME_BASE}}"
+      "export default ${1:ComponentName}"
     ],
     "description": "Creates a React Functional Component with ES7 module system"
   },
@@ -742,13 +742,13 @@
     "body": [
       "import { memo } from 'react'",
       "",
-      "const ${1:${TM_FILENAME_BASE}} = memo(() => {",
+      "const ${1:ComponentName} = memo(() => {",
       "  return (",
       "    <>${1:first}</>",
       "  )",
       "})",
       "",
-      "export default ${1:${TM_FILENAME_BASE}}"
+      "export default ${1:ComponentName}"
     ],
     "description": "Creates a React Memo Function Component with ES7 module system"
   },
@@ -758,15 +758,15 @@
       "import PropTypes from 'prop-types'",
       "import { memo } from 'react'",
       "",
-      "const ${1:${TM_FILENAME_BASE}} = memo((props) => {",
+      "const ${1:ComponentName} = memo((props) => {",
       "  return (",
       "    <>${1:first}</>",
       "  )",
       "})",
       "",
-      "${1:${TM_FILENAME_BASE}}.propTypes = {}",
+      "${1:ComponentName}.propTypes = {}",
       "",
-      "export default ${1:${TM_FILENAME_BASE}}"
+      "export default ${1:ComponentName}"
     ],
     "description": "Creates a React Memo Function Component with ES7 module system with PropTypes"
   },
@@ -776,7 +776,7 @@
       "import { Text, View } from 'react-native'",
       "import { Component } from 'react'",
       "",
-      "export default class ${1:${TM_FILENAME_BASE}} extends Component {",
+      "export default class ${1:ComponentName} extends Component {",
       "  render() {",
       "    return (",
       "      <View>",
@@ -793,7 +793,7 @@
       "import { Text, View } from 'react-native'",
       "import { Component } from 'react'",
       "",
-      "export class ${1:${TM_FILENAME_BASE}} extends Component {",
+      "export class ${1:ComponentName} extends Component {",
       "  render() {",
       "    return (",
       "      <View>",
@@ -803,7 +803,7 @@
       "  }",
       "}",
       "",
-      "export default ${1:${TM_FILENAME_BASE}}"
+      "export default ${1:ComponentName}"
     ]
   },
   "reactNativeComponentWithStyles": {
@@ -812,7 +812,7 @@
       "import { Text, StyleSheet, View } from 'react-native'",
       "import { Component } from 'react'",
       "",
-      "export default class ${1:${TM_FILENAME_BASE}} extends Component {",
+      "export default class ${1:ComponentName} extends Component {",
       "  render() {",
       "    return (",
       "      <View>",
@@ -831,7 +831,7 @@
       "import { useState, useEffect } from 'react'",
       "import { View, SafeAreaView, Text, StyleSheet } from 'react-native'",
       "",
-      "const ${1:${TM_FILENAME_BASE}} = ({ ${2:props} }) => {",
+      "const ${1:ComponentName} = ({ ${2:props} }) => {",
       "  const [${3:state}, ${4:setState}] = useState(${5:initialState})",
       "",
       "  useEffect(() => {",
@@ -855,7 +855,7 @@
       "  },",
       "})",
       "",
-      "export default ${1:${TM_FILENAME_BASE}}"
+      "export default ${1:ComponentName}"
     ],
     "description": "React Native functional component with useState, useEffect, SafeAreaView and basic styling"
   },
@@ -863,7 +863,7 @@
     "prefix": "rnf",
     "body": [
       "import { View, Text } from 'react-native'",
-      "export default function ${1:${TM_FILENAME_BASE}}() {",
+      "export default function ${1:ComponentName}() {",
       "  return (",
       "    <View>",
       "      <Text>${1:first}</Text>",
@@ -876,7 +876,7 @@
     "prefix": "rnfs",
     "body": [
       "import { StyleSheet, Text, View } from 'react-native'",
-      "export default function ${1:${TM_FILENAME_BASE}}() {",
+      "export default function ${1:ComponentName}() {",
       "  return (",
       "    <View>",
       "      <Text>${1:first}</Text>",
@@ -890,28 +890,28 @@
     "prefix": "rnfe",
     "body": [
       "import { View, Text } from 'react-native'",
-      "const ${1:${TM_FILENAME_BASE}} = () => {",
+      "const ${1:ComponentName} = () => {",
       "  return (",
       "    <View>",
       "      <Text>${1:first}</Text>",
       "    </View>",
       "  )",
       "}",
-      "export default ${1:${TM_FILENAME_BASE}}"
+      "export default ${1:ComponentName}"
     ]
   },
   "reactNativeFunctionalExportComponentWithStyles": {
     "prefix": "rnfes",
     "body": [
       "import { StyleSheet, Text, View } from 'react-native'",
-      "const ${1:${TM_FILENAME_BASE}} = () => {",
+      "const ${1:ComponentName} = () => {",
       "  return (",
       "    <View>",
       "      <Text>${1:first}</Text>",
       "    </View>",
       "  )",
       "}",
-      "export default ${1:${TM_FILENAME_BASE}}",
+      "export default ${1:ComponentName}",
       "const styles = StyleSheet.create({})"
     ]
   },
@@ -927,7 +927,7 @@
       "import { Text, View } from 'react-native'",
       "import { PureComponent } from 'react'",
       "",
-      "export default class ${1:${TM_FILENAME_BASE}} extends PureComponent {",
+      "export default class ${1:ComponentName} extends PureComponent {",
       "  render() {",
       "    return (",
       "      <View>",
@@ -944,7 +944,7 @@
       "import { Text, View } from 'react-native'",
       "import { PureComponent } from 'react'",
       "",
-      "export class ${1:${TM_FILENAME_BASE}} extends PureComponent {",
+      "export class ${1:ComponentName} extends PureComponent {",
       "  render() {",
       "    return (",
       "      <View>",
@@ -954,7 +954,7 @@
       "  }",
       "}",
       "",
-      "export default ${1:${TM_FILENAME_BASE}}"
+      "export default ${1:ComponentName}"
     ]
   },
   "reactNativeStyles": {
@@ -1050,15 +1050,15 @@
       "",
       "}",
       "",
-      "const ${1:${TM_FILENAME_BASE}} = createSlice({",
+      "const ${1:ComponentName} = createSlice({",
       "  name: ${2:second},",
       "  initialState,",
       "  reducers: {}",
       "});",
       "",
-      "export const {} = ${1:${TM_FILENAME_BASE}}.actions",
+      "export const {} = ${1:ComponentName}.actions",
       "",
-      "export default ${1:${TM_FILENAME_BASE}}.reducer"
+      "export default ${1:ComponentName}.reducer"
     ]
   },
   "reduxSliceWithExtraReducers": {
@@ -1071,7 +1071,7 @@
       "  status: 'idle',",
       "}",
       "",
-      "const ${1:${TM_FILENAME_BASE}} = createSlice({",
+      "const ${1:ComponentName} = createSlice({",
       "  name: '${2:second}',",
       "  initialState,",
       "  reducers: {},",
@@ -1089,9 +1089,9 @@
       "  },",
       "})",
       "",
-      "export const {} = ${1:${TM_FILENAME_BASE}}.actions",
+      "export const {} = ${1:ComponentName}.actions",
       "",
-      "export default ${1:${TM_FILENAME_BASE}}.reducer"
+      "export default ${1:ComponentName}.reducer"
     ]
   },
   "propTypeAny": {
@@ -1544,7 +1544,7 @@
   "useOptimistic": {
     "prefix": "useOptimisticSnippet",
     "body": [
-      "const [optimistic${1/(.*)/${1:/capitalize}/}, addOptimistic] = useOptimistic(",
+      "const [optimistic${2:First}, addOptimistic] = useOptimistic(",
       "  ${1:first},",
       "  (state, newValue) => [...state, newValue],",
       ")"
@@ -1573,7 +1573,7 @@
   "useState": {
     "prefix": "useStateSnippet",
     "body": [
-      "const [${1:first}, set${1/(.*)/${1:/capitalize}/}] = useState(${2:second})"
+      "const [${1:first}, set${2:First}] = useState(${3:second})"
     ]
   },
   "useTransition": {
@@ -1622,7 +1622,7 @@
       "  ${2:second}",
       "}",
       "",
-      "function ${1:${TM_FILENAME_BASE}}() {",
+      "function ${1:ComponentName}() {",
       "  const data = useLoaderData()",
       "",
       "  return (",
@@ -1631,7 +1631,7 @@
       "}",
       "",
       "export { loader, action }",
-      "export default ${1:${TM_FILENAME_BASE}}"
+      "export default ${1:ComponentName}"
     ],
     "description": "React Router v6 route with loader and action"
   },
@@ -1669,10 +1669,10 @@
     "body": [
       "import 'react-native'",
       "import renderer from 'react-test-renderer'",
-      "import ${1:${TM_FILENAME_BASE}} from '../${1:${TM_FILENAME_BASE}}'",
-      "describe('<${1:${TM_FILENAME_BASE}} />', () => {",
+      "import ${1:ComponentName} from '../${1:ComponentName}'",
+      "describe('<${1:ComponentName} />', () => {",
       "  const defaultProps = {}",
-      "  const wrapper = renderer.create(<${1:${TM_FILENAME_BASE}} {...defaultProps} />)",
+      "  const wrapper = renderer.create(<${1:ComponentName} {...defaultProps} />)",
       "  test('render', () => {",
       "    expect(wrapper).toMatchSnapshot()",
       "  })",
@@ -1686,12 +1686,12 @@
       "import renderer from 'react-test-renderer'",
       "import { Provider } from 'react-redux'",
       "import store from '~/store'",
-      "import ${1:${TM_FILENAME_BASE}} from '../${1:${TM_FILENAME_BASE}}'",
-      "describe('<${1:${TM_FILENAME_BASE}} />', () => {",
+      "import ${1:ComponentName} from '../${1:ComponentName}'",
+      "describe('<${1:ComponentName} />', () => {",
       "  const defaultProps = {}",
       "  const wrapper = renderer.create(",
       "    <Provider store={store}>",
-      "      <${1:${TM_FILENAME_BASE}} {...defaultProps} />",
+      "      <${1:ComponentName} {...defaultProps} />",
       "    </Provider>,",
       "  )",
       "  test('render', () => {",
@@ -1704,10 +1704,10 @@
     "prefix": "stest",
     "body": [
       "import renderer from 'react-test-renderer'",
-      "import { ${1:${TM_FILENAME_BASE}} } from '../${1:${TM_FILENAME_BASE}}'",
-      "describe('<${1:${TM_FILENAME_BASE}} />', () => {",
+      "import { ${1:ComponentName} } from '../${1:ComponentName}'",
+      "describe('<${1:ComponentName} />', () => {",
       "  const defaultProps = {}",
-      "  const wrapper = renderer.create(<${1:${TM_FILENAME_BASE}} {...defaultProps} />)",
+      "  const wrapper = renderer.create(<${1:ComponentName} {...defaultProps} />)",
       "  test('render', () => {",
       "    expect(wrapper).toMatchSnapshot()",
       "  })",
@@ -1758,7 +1758,7 @@
     "prefix": "tsrafc",
     "body": [
       "type Props = {}",
-      "const ${1:${TM_FILENAME_BASE}} = (props: Props) => {",
+      "const ${1:ComponentName} = (props: Props) => {",
       "  return (",
       "    <>${1:first}</>",
       "  )",
@@ -1770,12 +1770,12 @@
     "prefix": "tsrafce",
     "body": [
       "type Props = {}",
-      "const ${1:${TM_FILENAME_BASE}} = (props: Props) => {",
+      "const ${1:ComponentName} = (props: Props) => {",
       "  return (",
       "    <>${1:first}</>",
       "  )",
       "}",
-      "export default ${1:${TM_FILENAME_BASE}}"
+      "export default ${1:ComponentName}"
     ],
     "description": "Creates a React Arrow Function Component with ES7 module system and TypeScript interface"
   },
@@ -1788,7 +1788,7 @@
       "",
       "type State = {}",
       "",
-      "export default class ${1:${TM_FILENAME_BASE}} extends Component<Props, State> {",
+      "export default class ${1:ComponentName} extends Component<Props, State> {",
       "  state = {}",
       "",
       "  render() {",
@@ -1810,7 +1810,7 @@
       "",
       "type State = {}",
       "",
-      "export class ${1:${TM_FILENAME_BASE}} extends Component<Props, State> {",
+      "export class ${1:ComponentName} extends Component<Props, State> {",
       "  state = {}",
       "",
       "  render() {",
@@ -1824,7 +1824,7 @@
       "",
       "const mapDispatchToProps = {}",
       "",
-      "export default connect(mapStateToProps, mapDispatchToProps)(${1:${TM_FILENAME_BASE}})"
+      "export default connect(mapStateToProps, mapDispatchToProps)(${1:ComponentName})"
     ],
     "description": "Creates a React component class with connected redux and ES7 module system and TypeScript interfaces"
   },
@@ -1837,7 +1837,7 @@
       "",
       "type State = {}",
       "",
-      "class ${1:${TM_FILENAME_BASE}} extends Component<Props, State> {",
+      "class ${1:ComponentName} extends Component<Props, State> {",
       "  state = {}",
       "",
       "  render() {",
@@ -1847,7 +1847,7 @@
       "  }",
       "}",
       "",
-      "export default ${1:${TM_FILENAME_BASE}}"
+      "export default ${1:ComponentName}"
     ],
     "description": "Creates a React component class with ES7 module system and TypeScript interfaces"
   },
@@ -1858,7 +1858,7 @@
       "",
       "type Props = {}",
       "",
-      "class ${1:${TM_FILENAME_BASE}} extends PureComponent<Props> {",
+      "class ${1:ComponentName} extends PureComponent<Props> {",
       "  render() {",
       "    return (",
       "      <>${1:first}</>",
@@ -1866,7 +1866,7 @@
       "  }",
       "}",
       "",
-      "export default ${1:${TM_FILENAME_BASE}}"
+      "export default ${1:ComponentName}"
     ],
     "description": "Creates a React pure component class with ES7 module system and TypeScript interface"
   },
@@ -1877,7 +1877,7 @@
       "",
       "type Props = {}",
       "",
-      "export default class ${1:${TM_FILENAME_BASE}} extends PureComponent<Props> {",
+      "export default class ${1:ComponentName} extends PureComponent<Props> {",
       "  render() {",
       "    return (",
       "      <>${1:first}</>",
@@ -1891,7 +1891,7 @@
     "prefix": "tsrfc",
     "body": [
       "type Props = {}",
-      "export default function ${1:${TM_FILENAME_BASE}}({}: Props) {",
+      "export default function ${1:ComponentName}({}: Props) {",
       "  return (",
       "    <>${1:first}</>",
       "  )",
@@ -1903,12 +1903,12 @@
     "prefix": "tsrfce",
     "body": [
       "type Props = {}",
-      "function ${1:${TM_FILENAME_BASE}}({}: Props) {",
+      "function ${1:ComponentName}({}: Props) {",
       "  return (",
       "    <>${1:first}</>",
       "  )",
       "}",
-      "export default ${1:${TM_FILENAME_BASE}}"
+      "export default ${1:ComponentName}"
     ],
     "description": "Creates a React Functional Component with ES7 module system and TypeScript interface"
   },
@@ -1917,14 +1917,14 @@
     "body": [
       "import { View, Text } from 'react-native'",
       "type Props = {}",
-      "const ${1:${TM_FILENAME_BASE}} = (props: Props) => {",
+      "const ${1:ComponentName} = (props: Props) => {",
       "  return (",
       "    <View>",
       "      <Text>${1:first}</Text>",
       "    </View>",
       "  )",
       "}",
-      "export default ${1:${TM_FILENAME_BASE}}"
+      "export default ${1:ComponentName}"
     ],
     "description": "Creates a React Native Arrow Function Component with ES7 module system in TypeScript"
   },
@@ -1933,14 +1933,14 @@
     "body": [
       "import { StyleSheet, Text, View } from 'react-native'",
       "type Props = {}",
-      "const ${1:${TM_FILENAME_BASE}} = (props: Props) => {",
+      "const ${1:ComponentName} = (props: Props) => {",
       "  return (",
       "    <View>",
       "      <Text>${1:first}</Text>",
       "    </View>",
       "  )",
       "}",
-      "export default ${1:${TM_FILENAME_BASE}}",
+      "export default ${1:ComponentName}",
       "const styles = StyleSheet.create({})"
     ],
     "description": "Creates a React Native Arrow Function Component with ES7 module system, TypeScript interface and StyleSheet"

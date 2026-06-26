@@ -1,6 +1,6 @@
 id = "es-js-snippets"
 name = "ES JS Snippets"
-version = "0.1.0"
+version = "0.2.0"
 schema_version = 1
 authors = ["Jhonan Munoz <https://github.com/jhomudev>"]
 description = "Customizable code snippets for React 17–19, React Native, Redux Toolkit, React Router v6, and modern JavaScript/TypeScript. Ported from the VSCode extension by r5n-labs."
@@ -9,5 +9,5 @@ repository = "https://github.com/jhomudev/es-js-snippets-zed"
 snippets = [
   "./snippets/javascript.json",
   "./snippets/typescript.json",
-  "./snippets/typescriptreact.json",
+  "./snippets/tsx.json",
 ]

@@ -19,7 +19,7 @@ Click **Install**. The snippets are available immediately in JavaScript, JSX, Ty
 - JavaScript (`javascript.json`)
 - JSX (`javascript.json`)
 - TypeScript (`typescript.json`)
-- TSX (`typescriptreact.json`)
+- TSX (`tsx.json`)
 
 All snippets are registered in every supported language so that prefixes like `rfc`, `tsrfc`, `useStateSnippet`, `clg`, `rxapi`, etc. work regardless of whether you are in a `.js`, `.jsx`, `.ts` or `.tsx` file.
 
@@ -53,12 +53,14 @@ For the full list, open any snippet JSON file in the `snippets/` directory or pr
 Example with `rfc`:
 
 ```jsx
-export default function FileName() {
+export default function ComponentName() {
   return (
     <></>
   )
 }
 ```
+
+(`ComponentName` is the active placeholder; type the real name and press `Tab`.)
 
 ## Customization
 
@@ -68,7 +70,7 @@ Zed extensions cannot modify snippets at runtime based on user settings. To get 
 node scripts/generate-user-snippets.js
 ```
 
-The first run creates `~/.config/zed/es-js-snippets-config.json`. Edit that file and rerun the script to regenerate `~/.config/zed/snippets/javascript.json`, `typescript.json` and `typescriptreact.json`.
+The first run creates `~/.config/zed/es-js-snippets-config.json`. Edit that file and rerun the script to regenerate `~/.config/zed/snippets/javascript.json`, `typescript.json` and `tsx.json`.
 
 Available flags:
 
@@ -90,7 +92,7 @@ User snippets override extension snippets.
 
 - **No runtime configuration**: toggles like `importReactOnTop` are handled by the standalone generator script, not by Zed settings.
 - **No snippet search command**: Zed does not provide a custom snippet search dialog with a keyboard shortcut. Use the regular autocompletion by typing prefixes.
-- **LSP variables**: variables such as `${TM_FILENAME_BASE}` and transformations like `${1/(.*)/${1:/capitalize}/}` are preserved. They work if Zed's snippet engine supports the LSP snippet standard; otherwise they appear literally.
+- **LSP variables removed**: the upstream extension uses VSCode-only features such as `${TM_FILENAME_BASE}` and regex transformations like `${1/(.*)/${1:/capitalize}/}`. Zed's snippet parser rejects these with errors such as `expected an integer` or `expected a closing brace`, so they have been replaced by standard placeholders (`${1:ComponentName}`, etc.). Component snippets now prompt you for the name instead of using the file name automatically.
 
 ## Credits
 

@@ -11,7 +11,7 @@
  *
  * The script reads ~/.config/zed/es-js-snippets-config.json (creating a default
  * one if it does not exist) and emits javascript.json, typescript.json and
- * typescriptreact.json into ~/.config/zed/snippets/.
+ * tsx.json into ~/.config/zed/snippets/.
  */
 
 const fs = require("fs");
@@ -119,8 +119,27 @@ function applyReactImport(body) {
   return ["import React from 'react'", "", ...body];
 }
 
+// Zed's snippet parser does not support LSP variables (e.g. ${TM_FILENAME_BASE})
+// or regex transformations (e.g. ${1/(.*)/${1:/capitalize}/}). Strip them so the
+// whole snippet file loads instead of failing with "expected an integer".
+function sanitizeForZed(body) {
+  return body.map((line) =>
+    line
+      .replace(/\${(\d+):\${TM_FILENAME_BASE}}/g, "${$1:ComponentName}")
+      .replace(/\${TM_FILENAME_BASE}/g, "ComponentName")
+      .replace(
+        "const [${1:first}, set${1/(.*)/${1:/capitalize}/}] = useState(${2:second})",
+        "const [${1:first}, set${2:First}] = useState(${3:second})"
+      )
+      .replace(
+        "const [optimistic${1/(.*)/${1:/capitalize}/}, addOptimistic] = useOptimistic(",
+        "const [optimistic${2:First}, addOptimistic] = useOptimistic("
+      )
+  );
+}
+
 function transformSnippet(key, snippet, config) {
-  const body = [...snippet.body];
+  const body = sanitizeForZed([...snippet.body]);
 
   // importReactOnTop toggle.
   if (key === "importReact") {
@@ -182,7 +201,7 @@ function main() {
 
   fs.mkdirSync(SNIPPETS_DIR, { recursive: true });
 
-  const files = ["javascript.json", "typescript.json", "typescriptreact.json"];
+  const files = ["javascript.json", "typescript.json", "tsx.json"];
   for (const file of files) {
     fs.writeFileSync(
       path.join(SNIPPETS_DIR, file),
